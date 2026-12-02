@@ -1,11 +1,13 @@
 # Privacy Policy
 
-**Last Updated:** October 8, 2026
-**Effective Date:** March 30, 2026
+**Last Updated:** December 2, 2026
+**Effective Date:** the day version 2.0 of the App is released
 
 Hasan Balki ("we," "our," or "us") operates Makeup Shelf: Project Pan ("Makeup Shelf" or the "App"), a beauty product tracking application available on Apple's App Store and Google Play. The App was previously called HitThePan. This Privacy Policy is available at https://hitthepanapp.github.io/hitthepanapp/privacy. Your use of the App is also governed by our Terms of Service, available at https://hitthepanapp.github.io/hitthepanapp/terms.
 
 This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use the App on iOS or Android. By downloading, installing, or using the App, you agree to the collection and use of information in accordance with this Privacy Policy. If you do not agree with the terms of this Privacy Policy, please do not access or use the App.
+
+You can start using the App without an account. In that case we create an anonymous account with a random identifier and no name or email address. If you later choose **Save your shelf** with Apple or Google, your data moves to that account.
 
 ---
 
@@ -30,6 +32,10 @@ This Privacy Policy explains how we collect, use, disclose, and safeguard your i
 - Your colour profile result (colour season, palette and the answers you gave during the draping test)
 - Swatch colour values you save for your products (stored as colour codes, not photos)
 
+**Look Data**
+- Looks: date, products used, rating and notes
+- Look photos (stored only on your device)
+
 **Financial Tracking Data**
 - Saved purchase records (product name, brand, amount, reason)
 - Dream reward goals (name, target amount)
@@ -50,14 +56,17 @@ This Privacy Policy explains how we collect, use, disclose, and safeguard your i
 
 **Analytics Data (With Your Consent)**
 - App usage events (e.g., screens viewed, features used, products added)
+- How the interface is used: which screen is open and for how long, how far it is scrolled, which buttons and controls are tapped (identified by the control, never by what you typed), steps of flows such as onboarding or adding a product, and the length of text fields (never their content)
+- Display settings: app language, light or dark theme, text size, and whether screen reader or reduce motion settings are on
 - Device type and operating system version
 - App version
 - Subscription status (premium or free)
 
-**Crash and Performance Data (With Your Consent)**
-- Crash reports including stack traces
-- App performance metrics
-- Error context information
+We never send product names, notes, photos, your name or anything you type to analytics.
+
+**Crash Data (Always On)**
+- Crash reports including stack traces, device model, app version and an anonymous user identifier
+- Crash reports are sent even without analytics consent so we can fix bugs; they contain no content you created
 
 **Device Identifiers**
 - Unique user identifier (UUID) generated at account creation
@@ -97,7 +106,7 @@ We use the information we collect for the following purposes:
 | Enable social features (friends, leaderboard) | Performance of contract |
 | Send local notification reminders (with permission) | Consent |
 | Analyze app usage to improve features | Consent |
-| Diagnose crashes and fix bugs | Consent |
+| Diagnose crashes and fix bugs | Legitimate interest |
 | Respond to user reports and enforce community standards | Legitimate interest |
 | Comply with legal obligations | Legal obligation |
 
@@ -108,7 +117,7 @@ We use the information we collect for the following purposes:
 We use the following third-party services to operate the App:
 
 ### 3.1 Supabase (Database & Authentication)
-- **Purpose:** Cloud database, user authentication, and real-time data synchronization
+- **Purpose:** Cloud database and user authentication (including anonymous accounts)
 - **Data processed:** All user-generated content, account information, social connections
 - **Data location:** Supabase infrastructure (AWS)
 - **Privacy policy:** https://supabase.com/privacy
@@ -122,8 +131,8 @@ We use the following third-party services to operate the App:
 - **Privacy policy:** https://firebase.google.com/support/privacy
 
 **Firebase Crashlytics**
-- **Purpose:** Crash reporting and stability monitoring (only with your consent)
-- **Data processed:** Crash logs, stack traces, device information, user ID, subscription status
+- **Purpose:** Crash reporting and stability monitoring (always on, see 1.2)
+- **Data processed:** Crash logs, stack traces, device information, an anonymous user identifier
 - **Data retention:** 90 days
 
 **Firebase Remote Config**
@@ -166,7 +175,7 @@ We use the following third-party services to operate the App:
 |---|---|---|
 | Supabase (Cloud) | Account data, products, usage logs, diary text, social data, purchases, dreams, badges, routines, colour profile results, swatch colour values | Encrypted in transit (TLS) and at rest |
 | iOS — CoreData | Diary photos and thumbnails | iOS file protection (NSFileProtectionComplete) |
-| iOS — File System | Product images, dream images, avatar photo | iOS file protection |
+| iOS — File System | Product, look and swatch photos, avatar photo | iOS file protection |
 | iOS — Keychain | Authentication tokens, user ID | iOS Keychain encryption (hardware-backed) |
 | iOS — UserDefaults | Preferences (dark mode, reminders, consent) | Standard iOS protection |
 | Android — App-private database and storage | Diary photos and thumbnails, product images, dream images, avatar photo | Android app sandbox (not accessible to other apps); device encryption |
@@ -185,7 +194,8 @@ We use the following third-party services to operate the App:
 - **Account data:** Retained until you delete your account
 - **Product, usage, colour profile and swatch data:** Retained until you delete the specific item or your account
 - **Analytics data:** 14 months (Firebase default), collected only with your consent
-- **Crash reports:** 90 days (Firebase Crashlytics default), collected only with your consent
+- **Crash reports:** 90 days (Firebase Crashlytics default)
+- **Anonymous accounts:** an anonymous account that holds no data and has not been used for a long time may be deleted
 - **User reports:** Retained for up to 2 years from the date of submission, or longer if required for ongoing investigations or legal proceedings
 - **Temporary export files:** Deleted automatically after download
 - **Camera frames:** Not retained; processed on-device in real time
@@ -199,14 +209,14 @@ When you first open the App, you will be asked whether to allow anonymous analyt
 - **Allow** analytics to help us improve the App
 - **Deny** analytics to prevent any usage data from being collected
 
-If denied, Firebase Analytics and Crashlytics are fully disabled. You can withdraw or change your analytics consent at any time through the Analytics toggle in **Profile > Preferences**, which re-displays the consent prompt. Withdrawing consent is as easy as giving it, in accordance with GDPR Article 7(3).
+If denied, no usage data is sent to Firebase Analytics; only anonymous crash reports (see 1.2) are sent. You can change your choice at any time with **Settings > Share anonymous analytics**. Withdrawing consent is as easy as giving it, in accordance with GDPR Article 7(3).
 
 ### 5.2 Notification Preferences
 You can enable or disable daily reminder notifications in the App's settings. These are local notifications only; we do not send remote push notifications.
 
 ### 5.3 Data Portability (GDPR Article 20)
 You can export all your data at any time through the App:
-1. Navigate to **Profile > Export Data**
+1. Navigate to **Settings > Export my data**
 2. A CSV file is generated containing your profile, products, usage logs, saved purchases, dream rewards, and badge progress
 3. Save the file to your preferred location
 
@@ -214,7 +224,7 @@ You can export all your data at any time through the App:
 ### 5.4 Account Deletion (GDPR Article 17)
 
 **In the App:** You can permanently delete your account and all associated data:
-1. Navigate to **Profile > Delete Account**
+1. Navigate to **Settings > Delete account and data**
 2. Confirm deletion through a two-step confirmation process
 
 **Without the App:** You can also request deletion of your account and all associated data by emailing **hitthepanapp@gmail.com** from the email address linked to your account, with the subject **"Delete my account"**. We will verify the request and delete your account and all associated data within 30 days, and confirm by email when it is done.
@@ -230,7 +240,7 @@ All data is permanently erased from our servers and your device, including:
 This action is irreversible. Once deleted, your data cannot be recovered. Deleting your account does not cancel an active subscription; please cancel it in your Apple ID settings (iOS) or in Google Play > Payments & subscriptions (Android).
 
 ### 5.5 Data Reset
-You can reset all your content data without deleting your account through **Profile > Reset Data**. This removes all products, logs, and content while preserving your account.
+You can reset all your content data without deleting your account through **Settings > Reset all data**. This removes all products, logs, and content while preserving your account.
 
 ### 5.6 Rights Under GDPR (EU/EEA Users)
 If you are located in the European Union or European Economic Area, you have the following rights:
@@ -274,7 +284,7 @@ If you are located in Brazil, you have rights under the Lei Geral de Proteção 
 - **Information about sharing** — Request information about third parties with whom we share your data
 - **Consent withdrawal** — Withdraw consent at any time
 
-**Legal bases for processing under LGPD:** Performance of contract (Art. 7, V) for core app functionality; consent (Art. 7, I) for analytics and crash reporting; legitimate interest (Art. 7, IX) for moderation and community safety.
+**Legal bases for processing under LGPD:** Performance of contract (Art. 7, V) for core app functionality; consent (Art. 7, I) for analytics; legitimate interest (Art. 7, IX) for crash reporting and for moderation and community safety.
 
 Contact us at hitthepanapp@gmail.com to exercise these rights.
 

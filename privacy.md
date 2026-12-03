@@ -1,7 +1,7 @@
 # Privacy Policy
 
-**Last Updated:** December 2, 2026
-**Effective Date:** the day version 2.0 of the App is released
+**Last Updated:** December 3, 2026
+**Effective Date:** the day version 2.0.1 of the App is released
 
 Hasan Balki ("we," "our," or "us") operates Makeup Shelf: Project Pan ("Makeup Shelf" or the "App"), a beauty product tracking application available on Apple's App Store and Google Play. The App was previously called HitThePan. This Privacy Policy is available at https://hitthepanapp.github.io/hitthepanapp/privacy. Your use of the App is also governed by our Terms of Service, available at https://hitthepanapp.github.io/hitthepanapp/terms.
 
@@ -70,7 +70,15 @@ We never send product names, notes, photos, your name or anything you type to an
 
 **Device Identifiers**
 - Unique user identifier (UUID) generated at account creation
-- No advertising identifiers are collected (no IDFA on iOS, no Advertising ID on Android)
+- Advertising identifiers (IDFA on iOS, Advertising ID on Android) only for ad measurement, as described below
+
+**Ad Measurement Data (Meta)**
+To learn which of our ads on Facebook and Instagram bring new users, the App sends a small set of events to Meta Platforms (see Section 3.8):
+- App installed and opened, onboarding completed, first product added, subscription screen viewed, and subscription purchased (with price and currency)
+- Device information Meta needs to match these events to an ad: an anonymous Meta identifier, IP address, device model and operating system version, and app version
+- On iOS, the Identifier for Advertisers (IDFA) **only** if you allow tracking in the iOS "Allow Tracking" prompt; on Android, the Advertising ID controlled by your device settings
+
+We never send your name, email address, product names, notes, photos, colour results or anything you type. In the EU, EEA, United Kingdom and Switzerland these events are sent only after you agree; elsewhere you can turn them off at any time (see Section 5.1.1). On iOS, if you do not allow tracking, the events are sent without the IDFA and marked as "tracking not allowed", and Meta reports them only in aggregated form.
 
 ### 1.3 Camera and On-Device Processing
 
@@ -89,7 +97,7 @@ Camera access is only requested when you open a camera feature, and you can revo
 - We do not collect browsing history
 - We do not collect health or fitness data
 - We do not collect financial or payment card information (all payments are processed by Apple through the App Store or by Google through Google Play Billing)
-- We do not use advertising identifiers or track users across apps
+- We do not sell your personal information, and advertising identifiers are used only for ad measurement as described in Sections 1.2 and 3.8
 
 ---
 
@@ -142,6 +150,7 @@ We use the following third-party services to operate the App:
 ### 3.3 RevenueCat
 - **Purpose:** Subscription management and entitlement verification on iOS and Android
 - **Data processed:** User identifier, subscription status, purchase events
+- **Ad measurement:** when ad measurement is on (Section 5.1.1), RevenueCat forwards subscription purchase and renewal events to Meta (Section 3.8) together with the anonymous Meta identifier, device identifiers and IP address
 - **Data location:** RevenueCat infrastructure
 - **Privacy policy:** https://www.revenuecat.com/privacy
 
@@ -164,6 +173,13 @@ We use the following third-party services to operate the App:
 - **Purpose:** Product barcode lookup (optional feature)
 - **Data processed:** Barcode numbers only; no personal data is sent
 - **Privacy policy:** https://world.openbeautyfacts.org/terms-of-use
+
+### 3.8 Meta Platforms (Facebook and Instagram ads)
+- **Purpose:** Measuring which of our ads on Facebook and Instagram lead to installs and subscriptions, so we can improve our campaigns (ad measurement). We do not use Meta to show ads inside the App
+- **Data processed:** The events and device information listed in Section 1.2 under "Ad Measurement Data", sent from the App with the Meta SDK and, for subscription purchases and renewals, from RevenueCat
+- **When:** Only if ad measurement is on: in the EU, EEA, United Kingdom and Switzerland after your consent; elsewhere by default, until you turn it off in **Settings > Ad measurement**. On iOS the IDFA is shared only if you allow tracking
+- **Data location:** Meta Platforms, Inc. and Meta Platforms Ireland Ltd.; transfers are covered by Meta's data transfer mechanisms
+- **Privacy policy:** https://www.facebook.com/privacy/policy/
 
 ---
 
@@ -210,6 +226,12 @@ When you first open the App, you will be asked whether to allow anonymous analyt
 - **Deny** analytics to prevent any usage data from being collected
 
 If denied, no usage data is sent to Firebase Analytics; only anonymous crash reports (see 1.2) are sent. You can change your choice at any time with **Settings > Share anonymous analytics**. Withdrawing consent is as easy as giving it, in accordance with GDPR Article 7(3).
+
+### 5.1.1 Ad Measurement (Meta)
+- **EU, EEA, United Kingdom and Switzerland:** the App asks for your consent before any ad measurement data is sent to Meta. If you do not agree, nothing is sent
+- **Other countries:** ad measurement is on by default
+- **iOS:** the App also shows Apple's "Allow Tracking" prompt. If you do not allow tracking, the IDFA is never collected
+- **Everyone:** you can turn ad measurement on or off at any time with **Settings > Ad measurement**. When it is off, the App sends nothing to Meta and RevenueCat stops forwarding your subscription events to Meta
 
 ### 5.2 Notification Preferences
 You can enable or disable daily reminder notifications in the App's settings. These are local notifications only; we do not send remote push notifications.
@@ -259,7 +281,7 @@ If you are a California resident, you have the right to:
 - **Right to Know** — Request disclosure of the categories and specific pieces of personal information we collect, the sources from which it is collected, the business purpose for collection, and the categories of third parties with whom it is shared
 - **Right to Delete** — Request deletion of your personal information
 - **Right to Correct** — Request correction of inaccurate personal information
-- **Right to Opt-Out of Sale/Sharing** — We do not sell your personal information and do not share it for cross-context behavioral advertising. Therefore, no opt-out is required; however, you may contact us at hitthepanapp@gmail.com to confirm this at any time
+- **Right to Opt-Out of Sale/Sharing** — We do not sell your personal information. Sending app events to Meta for ad measurement (Section 3.8) may be considered "sharing" under the CPRA. You can opt out at any time with **Settings > Ad measurement**, or by contacting us at hitthepanapp@gmail.com
 - **Right to Non-Discrimination** — We will not discriminate against you for exercising your privacy rights
 
 **Categories of Personal Information Collected (per CCPA § 1798.140):**
@@ -269,10 +291,11 @@ If you are a California resident, you have the right to:
 | Identifiers | Name, email, user ID, username | Account management |
 | Commercial Information | Purchase records, subscription status | Service delivery |
 | Internet/Electronic Activity | App usage events, screens viewed | Analytics (with consent) |
+| Identifiers (device) | Anonymous Meta identifier, IDFA / Advertising ID, IP address | Ad measurement with Meta (can be turned off) |
 | Geolocation Data | Not collected | N/A |
 | Audio/Visual | Product photos, avatar | App functionality |
 
-We do not sell personal information. We do not share personal information for cross-context behavioral advertising as defined under the California Privacy Rights Act (CPRA).
+We do not sell personal information. We share limited app events with Meta only to measure our own ads (Section 3.8); you can opt out of this sharing at any time with **Settings > Ad measurement**.
 
 ### 5.8 Rights Under LGPD (Brazilian Users)
 If you are located in Brazil, you have rights under the Lei Geral de Proteção de Dados (LGPD), including:
@@ -366,4 +389,4 @@ The Android App requests only the permissions it needs:
 The App does not use non-exempt encryption. All encryption is provided by standard platform frameworks (HTTPS/TLS, iOS Keychain, Android Keystore) and third-party services.
 
 ### 11.4 Tracking
-The App does not track users across other companies' apps or websites. On iOS, `NSPrivacyTracking` is set to `false` in our privacy manifest and no advertising identifier (IDFA) is collected. On Android, the App does not use the Android Advertising ID.
+The App uses the iOS advertising identifier (IDFA) only for ad measurement with Meta (Section 3.8) and only if you allow tracking in the iOS "Allow Tracking" prompt; accordingly, `NSPrivacyTracking` is set to `true` in our privacy manifest. If you do not allow tracking, the IDFA is never collected. On Android, the Advertising ID is used only for the same ad measurement, only while ad measurement is on (Section 5.1.1), and follows your device's advertising ID settings. Firebase Analytics never collects advertising identifiers.
